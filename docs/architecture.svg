@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 900" width="1120" height="900" font-family="Helvetica, Arial, sans-serif">
+<title>System architecture of the transaction analysis pipeline</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475467"/></marker></defs>
+<rect width="1120" height="900" fill="#ffffff"/>
+<text x="40" y="40" font-size="22" fill="#1d2939" font-weight="bold" text-anchor="start">System architecture</text>
+<text x="40" y="62" font-size="13" fill="#475467" font-weight="normal" text-anchor="start">One question, from pipeline.run() to the answer. Steps 1 to 6 are in the middle column.</text>
+<rect x="400" y="90" width="310" height="64" rx="8" fill="#f2f4f7" stroke="#667085" stroke-width="1.6"/>
+<text x="555.0" y="118.5" font-size="15" fill="#1d2939" font-weight="bold" text-anchor="middle">pipeline.run(user_id, prompt)</text>
+<text x="555.0" y="136.5" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">called by main.py or your own code</text>
+<rect x="400" y="200" width="310" height="82" rx="8" fill="#eaf1fb" stroke="#3b6fb6" stroke-width="1.6"/>
+<text x="555.0" y="229.0" font-size="15" fill="#1d2939" font-weight="bold" text-anchor="middle">1. Input guardrails</text>
+<text x="555.0" y="247.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">injection patterns, then local classifier</text>
+<text x="555.0" y="264.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">other users, scope, length</text>
+<rect x="400" y="320" width="310" height="82" rx="8" fill="#eaf1fb" stroke="#3b6fb6" stroke-width="1.6"/>
+<text x="555.0" y="349.0" font-size="15" fill="#1d2939" font-weight="bold" text-anchor="middle">2. Context</text>
+<text x="555.0" y="367.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">load this user&#x27;s profile</text>
+<text x="555.0" y="384.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">same question asked before? reuse answer</text>
+<rect x="400" y="440" width="310" height="72" rx="8" fill="#eaf1fb" stroke="#3b6fb6" stroke-width="1.6"/>
+<text x="555.0" y="464.0" font-size="15" fill="#1d2939" font-weight="bold" text-anchor="middle">3. Build prompt</text>
+<text x="555.0" y="482.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">rules, profile, history, last chart</text>
+<text x="555.0" y="499.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">user and shop names hidden</text>
+<rect x="400" y="550" width="310" height="82" rx="8" fill="#eaf1fb" stroke="#3b6fb6" stroke-width="1.6"/>
+<text x="555.0" y="579.0" font-size="15" fill="#1d2939" font-weight="bold" text-anchor="middle">4. Agent loop</text>
+<text x="555.0" y="597.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">LLM picks tools, code runs them</text>
+<text x="555.0" y="614.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">token budget and call limits</text>
+<rect x="400" y="680" width="310" height="82" rx="8" fill="#eaf1fb" stroke="#3b6fb6" stroke-width="1.6"/>
+<text x="555.0" y="709.0" font-size="15" fill="#1d2939" font-weight="bold" text-anchor="middle">5. Output guardrails</text>
+<text x="555.0" y="727.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">every number checked against results</text>
+<text x="555.0" y="744.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">toxicity, leaks, confidence notes</text>
+<rect x="400" y="800" width="310" height="72" rx="8" fill="#eaf1fb" stroke="#3b6fb6" stroke-width="1.6"/>
+<text x="555.0" y="832.5" font-size="15" fill="#1d2939" font-weight="bold" text-anchor="middle">6. Save and return</text>
+<text x="555.0" y="850.5" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">answer, charts, flags, cache_hit, latency</text>
+<rect x="40" y="90" width="250" height="64" rx="8" fill="#e8f5ee" stroke="#2e8b57" stroke-width="1.6"/>
+<text x="165.0" y="118.5" font-size="15" fill="#1d2939" font-weight="bold" text-anchor="middle">Transactions (Excel)</text>
+<text x="165.0" y="136.5" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">all users</text>
+<rect x="40" y="200" width="250" height="82" rx="8" fill="#e8f5ee" stroke="#2e8b57" stroke-width="1.6"/>
+<text x="165.0" y="229.0" font-size="15" fill="#1d2939" font-weight="bold" text-anchor="middle">DataStore</text>
+<text x="165.0" y="247.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">checks the data</text>
+<text x="165.0" y="264.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">splits it by user at start-up</text>
+<rect x="40" y="320" width="250" height="82" rx="8" fill="#e8f5ee" stroke="#2e8b57" stroke-width="1.6"/>
+<text x="165.0" y="349.0" font-size="15" fill="#1d2939" font-weight="bold" text-anchor="middle">UserScope</text>
+<text x="165.0" y="367.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">only this user&#x27;s rows</text>
+<text x="165.0" y="384.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">chosen by user_id</text>
+<rect x="40" y="550" width="250" height="82" rx="8" fill="#e8f5ee" stroke="#2e8b57" stroke-width="1.6"/>
+<text x="165.0" y="579.0" font-size="15" fill="#1d2939" font-weight="bold" text-anchor="middle">ToolExecutor</text>
+<text x="165.0" y="597.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">4 chart tools + query_transactions</text>
+<text x="165.0" y="614.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">checks arguments, pandas does the maths</text>
+<rect x="40" y="800" width="250" height="72" rx="8" fill="#fdf3e1" stroke="#c98a1b" stroke-width="1.6"/>
+<text x="165.0" y="832.5" font-size="15" fill="#1d2939" font-weight="bold" text-anchor="middle">Audit log</text>
+<text x="165.0" y="850.5" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">personal details removed first</text>
+<rect x="800" y="200" width="280" height="82" rx="8" fill="#fdecec" stroke="#c94a4a" stroke-width="1.6"/>
+<text x="940.0" y="229.0" font-size="15" fill="#1d2939" font-weight="bold" text-anchor="middle">Polite refusal</text>
+<text x="940.0" y="247.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">unsafe or off-topic questions</text>
+<text x="940.0" y="264.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">the LLM is never called</text>
+<rect x="800" y="320" width="280" height="82" rx="8" fill="#fdf3e1" stroke="#c98a1b" stroke-width="1.6"/>
+<text x="940.0" y="349.0" font-size="15" fill="#1d2939" font-weight="bold" text-anchor="middle">Cache (separate for each user)</text>
+<text x="940.0" y="367.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">profile, last 5 questions,</text>
+<text x="940.0" y="384.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">last chart, saved answers</text>
+<rect x="800" y="550" width="280" height="82" rx="8" fill="#f4ecfa" stroke="#8457b0" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="940.0" y="579.0" font-size="15" fill="#1d2939" font-weight="bold" text-anchor="middle">LLM on OpenRouter</text>
+<text x="940.0" y="597.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">backup models, retries, timeout,</text>
+<text x="940.0" y="614.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">circuit breaker</text>
+<rect x="800" y="680" width="280" height="82" rx="8" fill="#eaf1fb" stroke="#3b6fb6" stroke-width="1.6"/>
+<text x="940.0" y="709.0" font-size="15" fill="#1d2939" font-weight="bold" text-anchor="middle">Fallback without an LLM</text>
+<text x="940.0" y="727.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">keywords pick the same tools,</text>
+<text x="940.0" y="744.0" font-size="12.5" fill="#475467" font-weight="normal" text-anchor="middle">templates write the answer</text>
+<path d="M555.0 154 L555.0 200" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M555.0 282 L555.0 320" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M555.0 402 L555.0 440" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M555.0 512 L555.0 550" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M555.0 632 L555.0 680" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M555.0 762 L555.0 800" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M165.0 154 L165.0 200" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M165.0 282 L165.0 320" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M165.0 402 L165.0 550" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M290 361 L400 361" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M400 591 L290 591" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M710 591 L800 591" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M710 241 L800 241" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M710 350 L800 350" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M940.0 632 L940.0 680" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M800 721 L710 721" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M400 836 L290 836" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M710 836 L1100 836 L1100 361 L1080 361" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M400 385 L345 385 L345 818 L400 818" fill="none" stroke="#475467" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="755" y="232" font-size="12" fill="#475467" font-weight="normal" text-anchor="middle">blocked</text>
+<text x="755" y="582" font-size="12" fill="#475467" font-weight="normal" text-anchor="middle">tool calls</text>
+<text x="317" y="582" font-size="12" fill="#475467" font-weight="normal" text-anchor="middle">results</text>
+<text x="950.0" y="661" font-size="12" fill="#475467" font-weight="normal" text-anchor="start">if it fails</text>
+<text x="565.0" y="305" font-size="12" fill="#475467" font-weight="normal" text-anchor="start">allowed</text>
+<text x="175.0" y="480" font-size="12" fill="#475467" font-weight="normal" text-anchor="start">tools only ever</text>
+<text x="175.0" y="496" font-size="12" fill="#475467" font-weight="normal" text-anchor="start">see these rows</text>
+<text x="338" y="650" font-size="12" fill="#475467" font-weight="normal" text-anchor="end">saved</text>
+<text x="338" y="666" font-size="12" fill="#475467" font-weight="normal" text-anchor="end">answer:</text>
+<text x="338" y="682" font-size="12" fill="#475467" font-weight="normal" text-anchor="end">skip 3 to 5</text>
+<text x="930" y="827" font-size="12" fill="#475467" font-weight="normal" text-anchor="middle">update the cache</text>
+<text x="940.0" y="540" font-size="12" fill="#8457b0" font-weight="normal" text-anchor="middle">outside this machine</text>
+</svg>

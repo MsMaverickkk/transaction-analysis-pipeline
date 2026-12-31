@@ -1,0 +1,27 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Created when the program runs (sample_output/ is kept on purpose)
+/logs/
+/output/
+
+# 750 MB model: run scripts/download_injection_model.py to get it
+/models/
+
+# The assessment brief, and a spare copy of data/assessment_transaction_data.xlsx
+/*.docx
+/assessment_transaction_data.xlsx
+
+# Computer and editor files
+.DS_Store
+.vscode/
+.idea/
